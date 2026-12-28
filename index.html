@@ -5,107 +5,149 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>졸업 요건 플래너</title>
 <style>
-:root{color-scheme:light;--bg:#eeecf6;--card:#fff;--text:#3d3a4e;--sub:#8b879e;--line:#ebe9f3;--main:#8a6fc4;--deep:#7a5fb5;--plan:#d8cdf0;--ok:#2f8f6b;--warn:#c2476a}
+@font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2');font-weight:100;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2') format('woff2');font-weight:200;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');font-weight:900;font-display:swap}
+
+:root{color-scheme:light;--bg:#fbf9f1;--card:#fff;--text:#2f2a1c;--sub:#7a735f;--line:#eee8d6;--soft:#fdf8e6;--main:#f5c218;--deep:#8a6100;--plan:#fbe59a;--ok:#1d7a55;--warn:#bd3b4c;--plum:#ffdc55;--r:18px;--r2:11px}
 *{box-sizing:border-box}
-body{margin:0;padding:20px 14px;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+body{margin:0;padding:28px 18px 48px;background:var(--bg);color:var(--text);font:14px/1.6 'Paperozi',system-ui,-apple-system,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
 .wrap{max-width:1180px;margin:0 auto}
-h1{font-size:20px;margin:0;font-weight:600}h2{font-size:15px;margin:0 0 12px;font-weight:600;letter-spacing:.03em}h3{font-size:13px;margin:0}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.card{background:var(--card);border-radius:6px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(90,70,140,.09)}
-input[type=color]{width:34px;height:28px;padding:2px;flex:none;cursor:pointer}
-input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:4px;padding:5px 8px;min-width:0}
-button{cursor:pointer}button.primary{background:var(--main);border-color:var(--main);color:#fff}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.sub{color:var(--sub);font-size:12px}.ok{color:var(--ok)}.warn{color:var(--warn)}
+h1{font-size:26px;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:17px;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:13px;margin:0;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px}
+input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:7px 11px;min-width:0}
+input[type=checkbox]{accent-color:var(--deep);width:15px;height:15px;margin:0;flex:none}
+input[type=color]{width:34px;height:30px;padding:3px;flex:none;cursor:pointer}
+button{cursor:pointer;font-weight:500}
+button:hover{border-color:var(--plan)}
+button.primary{background:var(--main);border-color:var(--main);color:var(--text);font-weight:700}
+button.primary:hover{background:#e5b20a}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sub{color:var(--sub);font-size:12px}.ok{color:var(--ok);font-size:12px;font-weight:600}.warn{color:var(--warn)}
+.sync{padding:12px 18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
 
-/* 상단 페이지 네비게이션 */
-.page-nav{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:8px;margin-bottom:14px;box-shadow:0 8px 24px rgba(90,70,140,.09)}
-.page-nav button{flex:1;border:0;background:transparent;padding:9px 12px;border-radius:6px;font-weight:600;color:var(--sub);transition:background .15s,color .15s}
-.page-nav button:hover{background:var(--bg);color:var(--text)}
-.page-nav button.on{background:var(--main);color:#fff}
+.page-nav{display:flex;gap:2px;background:#f3eed9;padding:4px;border-radius:999px}
+.page-nav button{border:0;background:transparent;padding:8px 20px;border-radius:999px;color:var(--sub);font-weight:600}
+.page-nav button.on{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(90,70,10,.14)}
 
-.reqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
-.req{border:1px solid var(--line);border-radius:6px;padding:10px}
-.req input{width:58px;padding:1px 4px}
-#total input{width:76px}
-.big{font-size:22px;font-weight:600;color:var(--deep)}
-.bar{display:flex;height:6px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}
+.hero{background:var(--plum);color:var(--text);border:0;padding:28px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.hero-num{font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
+.hero .sub{color:#5f4c0c;font-size:13px}
+.hero input{width:68px;background:rgba(255,255,255,.65);border-color:rgba(90,70,10,.18);color:var(--text);padding:3px 8px}
+.ruler{display:flex;gap:2px;height:16px;margin-top:18px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.7)}
+.ruler i{background:var(--c)}
+.ruler b{background:repeating-linear-gradient(135deg,rgba(90,70,10,.4) 0 3px,transparent 3px 7px)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:12px;color:#4a3c0c}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:6px;background:var(--c)}
+.hero .warn{color:#9c1f38;font-size:12px}
+
+.reqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.req{background:var(--soft);border-radius:14px;padding:14px}
+.req input{width:56px;padding:1px 6px;border-radius:8px}
+.req .row{font-weight:700;font-size:18px;margin-top:6px;gap:5px}
+.req .row input{font-size:13px;font-weight:500}
+.big{font-size:25px;font-weight:800;color:var(--deep);letter-spacing:-.02em;margin:2px 0}
+.bar{display:flex;height:5px;background:#efe9d3;border-radius:9px;overflow:hidden;margin:9px 0 6px}
 .bar i{background:var(--main)}.bar b{background:var(--plan)}
 
-.planner{display:grid;grid-template-columns:150px minmax(0,1fr) 300px;padding:0;overflow:hidden}
-.side{background:var(--main);color:#fff;padding:14px 0}
-.side button{background:none;border:0;color:#fff;border-radius:0}
-.side .year{display:flex;justify-content:space-between;align-items:center;padding:0 8px 10px}
-.months button{display:block;width:100%;text-align:left;padding:5px 20px;font-size:13px;opacity:.85}
-.months button.on{background:var(--deep);opacity:1;box-shadow:inset 3px 0 #fff}
-.calbox{padding:20px}.calbox h2{text-align:center}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 0;text-align:center;user-select:none}
+.planner{display:grid;grid-template-columns:132px minmax(0,1fr) 310px;padding:0;overflow:hidden}
+.side{background:var(--plum);color:var(--text);padding:18px 10px}
+.side button{background:none;border:0;color:var(--text)}
+.side .year{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:16px}
+.months button{display:block;width:100%;padding:5px 8px;font-size:13px;color:#5f4c0c}
+.months button.on{background:#fff;color:var(--deep);font-weight:700}
+.calbox{padding:24px 18px}.calbox h2{text-align:center;font-size:24px;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 0;text-align:center;user-select:none}
 .cal span{font-size:12px;color:var(--sub)}
-.cal button{border:0;background:none;height:36px;padding:0;border-radius:0;position:relative;z-index:0}
-.cal button.today{font-weight:700;text-decoration:underline}
+.cal button{border:0;background:none;height:40px;padding:0;border-radius:0;position:relative;z-index:0}
+.cal button.today{font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .cal button.has{color:var(--ink,#fff)}.cal button.sel{color:#fff}
 .cal button.has::before,.cal button.sel::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;right:0;background:var(--dot)}
 .cal button.sel::before{background:var(--deep)}
-.cal button.l::before{left:calc(50% - 18px);border-top-left-radius:18px;border-bottom-left-radius:18px}
-.cal button.r::before{right:calc(50% - 18px);border-top-right-radius:18px;border-bottom-right-radius:18px}
-.events{border-left:1px solid var(--line);padding:18px}
+.cal button.l::before{left:calc(50% - 20px);border-top-left-radius:20px;border-bottom-left-radius:20px}
+.cal button.r::before{right:calc(50% - 20px);border-top-right-radius:20px;border-bottom-right-radius:20px}
+.events{border-left:1px solid var(--line);padding:22px}
 
 ul{list-style:none;padding:0;margin:8px 0 0}
-li{display:flex;gap:7px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
-li .name{flex:1;min-width:0;overflow-wrap:anywhere}
+li{display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+li .name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500}
+li .name .sub{font-weight:400}
 li.course{display:block}
-li.course select,li.course input[type=number]{font-size:12px;padding:2px 4px}
-li.course input[type=number]{width:64px}
-.tag{display:inline-block;background:var(--line);border-radius:10px;padding:0 8px;font-size:11px;margin-left:4px}
-.x{border:0;color:var(--sub);padding:2px 6px}
-.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;align-items:start}
-.tabs{display:flex;margin:-18px -18px 14px}
-.tabs button{flex:1;border:0;border-radius:0;padding:10px;background:var(--line)}
-.tabs button.on{background:var(--main);color:#fff}
-.sems{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.sems .card{margin:0;box-shadow:none;border:1px solid var(--line);padding:12px}
-.add-sem-box{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:10px}
-details.card summary{display:flex;gap:6px;flex-wrap:wrap;align-items:center;cursor:pointer;list-style:none}
+li.course .row{margin-bottom:5px;gap:6px 10px}
+li.course select,li.course input[type=number]{font-size:12px;padding:3px 7px;border-radius:8px}
+li.course input[type=number]{width:66px}
+.tag{display:inline-block;background:#fcefb8;color:var(--deep);border-radius:99px;padding:0 9px;font-size:11px;margin-left:6px}
+.x{border:0;background:none;color:var(--sub);padding:3px 7px}
+.x:hover{color:var(--warn);background:var(--soft)}
+.layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:16px;align-items:start}
+.tabs{display:flex;gap:2px;background:#f3eed9;padding:4px;border-radius:999px;margin-bottom:14px}
+.tabs button{flex:1;border:0;border-radius:999px;background:none;color:var(--sub);font-weight:600}
+.tabs button.on{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(90,70,10,.14)}
+.sems{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;align-items:start}
+.sems .card{margin:0;padding:14px 16px;border-radius:14px}
+.add-sem-box{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:12px}
+details.card summary{display:flex;gap:4px 8px;flex-wrap:wrap;align-items:center;cursor:pointer;list-style:none}
 details.card summary::-webkit-details-marker{display:none}
+details.card summary h3{font-size:14px;font-weight:700}
 details.card summary::before{content:"▸";color:var(--main)}
 details.card[open] summary::before{content:"▾"}
-.sems{align-items:start}
 
-/* 시간표 스타일 */
-.tt-wrap{overflow-x:auto}
+.tt-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
 .tt-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:600px;background:#fff}
 .tt-table th,.tt-table td{border:1px solid var(--line);text-align:center;vertical-align:top;padding:0}
-.tt-table thead th{padding:8px 4px;background:#f8f7fc;font-size:13px;font-weight:600;color:var(--text)}
-.tt-table th.time-col{width:84px;background:#f8f7fc;padding:6px 4px;vertical-align:middle}
-.tt-period{font-weight:600;font-size:12px;color:var(--deep)}
-.tt-time{font-size:10px;color:var(--sub);margin-top:2px;line-height:1.2}
-.tt-table td{height:58px;position:relative}
-.tt-cell{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 4px;border-radius:4px;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;line-height:1.25}
-.tt-cell strong{font-size:12px}
+.tt-table tr>:first-child{border-left:0}.tt-table tr>:last-child{border-right:0}
+.tt-table thead th{border-top:0;padding:10px 4px;background:var(--soft);font-size:13px;font-weight:700}
+.tt-table tbody tr:last-child>*{border-bottom:0}
+.tt-table th.time-col{width:84px;background:var(--soft);padding:6px 4px;vertical-align:middle}
+.tt-period{font-weight:700;font-size:12px;color:var(--deep)}
+.tt-time{font-size:10px;color:var(--sub);margin-top:2px;line-height:1.3}
+.tt-table td{height:60px;position:relative;padding:2px}
+.tt-cell{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 4px;border-radius:10px;cursor:pointer;overflow-wrap:anywhere;line-height:1.35}
+.tt-cell strong{font-size:12px;font-weight:700}
 .tt-cell span{font-size:11px;opacity:.9;margin-top:2px}
 .tt-color-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.tt-swatch{width:22px;height:22px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer}
+.tt-swatch{width:24px;height:24px;border-radius:50%;border:2px solid transparent;padding:0}
 .tt-swatch.on{border-color:var(--text)}
-.tt-list-item{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
-.tt-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.tt-list-item{display:flex;gap:8px;align-items:center}
+.tt-dot{width:10px;height:10px;border-radius:50%;flex:none}
 .tt-slots{display:flex;flex-direction:column;gap:6px;width:100%}
-.tt-slot-row{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
-.tt-slot-row select{flex:1;min-width:0;font-size:12px;padding:4px 5px}
+.tt-slot-row{display:flex;gap:4px;align-items:center}
+.tt-slot-row select{flex:1;min-width:0;font-size:12px;padding:5px}
 .tt-slot-row .x{flex:none;padding:2px 6px}
 
 [hidden]{display:none!important}
-label.check{display:flex;gap:5px;align-items:center;font-size:12px}
+label.check{display:flex;gap:6px;align-items:center;font-size:12px}
 @media (max-width:900px){
+body{padding:16px 10px 32px}
+.card{padding:16px}.planner{padding:0}.hero{padding:20px}
 .planner,.layout{grid-template-columns:minmax(0,1fr)}
-.months{display:grid;grid-template-columns:repeat(6,1fr)}.months button{padding:5px;text-align:center}
+.months{display:grid;grid-template-columns:repeat(6,1fr)}.months button{padding:5px 0}
 .events{border-left:0;border-top:1px solid var(--line)}
+.reqs{grid-template-columns:repeat(2,minmax(0,1fr))}.req{padding:12px}.big{font-size:21px}
+.page-nav{width:100%}.page-nav button{flex:1;padding:8px 4px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>🎓 졸업 요건 플래너</h1>
+    <h1>졸업 요건 플래너</h1>
+  <nav class="page-nav" aria-label="페이지 선택">
+    <button type="button" data-page="grad" class="on">졸업 요건</button>
+    <button type="button" data-page="calendar">캘린더</button>
+    <button type="button" data-page="timetable">시간표</button>
+  </nav>
     <div class="row">
       <button id="export">백업 저장</button>
       <button id="importBtn">백업 불러오기</button>
@@ -113,9 +155,9 @@ label.check{display:flex;gap:5px;align-items:center;font-size:12px}
     </div>
   </header>
 
-  <section class="card">
+  <section class="card sync">
     <form id="loginForm" class="row" hidden>
-      <strong>☁️ 기기 간 동기화</strong>
+      <strong>기기 간 동기화</strong>
       <input id="sid" placeholder="학번" autocomplete="username" required style="width:130px">
       <input id="pw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password" required minlength="6" style="width:170px">
       <input id="pw2" type="password" placeholder="비밀번호 확인" autocomplete="new-password" hidden style="width:150px">
@@ -126,11 +168,6 @@ label.check{display:flex;gap:5px;align-items:center;font-size:12px}
     <div id="syncStatus" class="sub">동기화 설정 전입니다. 지금은 이 브라우저에만 저장됩니다.</div>
   </section>
 
-  <nav class="page-nav" aria-label="페이지 선택">
-    <button type="button" data-page="grad" class="on">🎓 졸업 요건</button>
-    <button type="button" data-page="calendar">📅 캘린더</button>
-    <button type="button" data-page="timetable">🕒 시간표</button>
-  </nav>
 
   <!-- 페이지 1: 캘린더 -->
   <div id="page-calendar" hidden>
@@ -150,7 +187,7 @@ label.check{display:flex;gap:5px;align-items:center;font-size:12px}
           <label class="check" style="flex:1 1 100%">종료 <input type="date" id="evEnd" required style="flex:1"></label>
           <input id="evTitle" placeholder="일정 (예: 수강신청)" required style="flex:1">
           <button class="primary">+ 등록</button>
-          <label class="check" style="flex:1 1 100%">색상 <input type="color" id="evColor" value="#a98fe0"></label>
+          <label class="check" style="flex:1 1 100%">색상 <input type="color" id="evColor" value="#f5c218"></label>
         </form>
         <h3 style="margin-top:14px" id="dayLabel"></h3>
         <ul id="dayEvents"></ul>
@@ -162,10 +199,7 @@ label.check{display:flex;gap:5px;align-items:center;font-size:12px}
 
   <!-- 페이지 2: 졸업 요건 -->
   <div id="page-grad">
-    <section class="card">
-      <h2>평균 학점</h2>
-      <div class="reqs" id="gpa"></div>
-    </section>
+    <section class="card hero" id="total" aria-label="총 이수 학점"></section>
 
     <section class="card">
       <h2>졸업 요건 현황</h2>
@@ -173,12 +207,16 @@ label.check{display:flex;gap:5px;align-items:center;font-size:12px}
         <label class="check"><input type="checkbox" id="hasDouble"> 복수전공 있음</label>
         <label class="check"><input type="checkbox" id="hasMinor"> 부전공 있음</label>
       </div>
-      <div id="total"></div>
-      <div class="reqs" id="reqs"></div>
+            <div class="reqs" id="reqs"></div>
       <div class="row" style="justify-content:space-between;margin-top:8px">
         <label class="check sub"><input type="checkbox" id="overflow"> 다른 영역의 초과 학점을 일반선택으로 인정 (학칙 확인 필요)</label>
         <span class="sub">진한 막대: 이수 완료 · 연한 막대: 예정 + 장바구니</span>
       </div>
+    </section>
+
+    <section class="card">
+      <h2>평균 학점</h2>
+      <div class="reqs" id="gpa"></div>
     </section>
 
     <section class="card">
@@ -214,7 +252,7 @@ label.check{display:flex;gap:5px;align-items:center;font-size:12px}
           </form>
         </section>
         <section class="card">
-          <h2>🛒 수강 장바구니</h2>
+          <h2>수강 장바구니</h2>
           <div class="sub" id="cartSum"></div>
           <ul id="cart"></ul>
         </section>
@@ -262,11 +300,10 @@ label.check{display:flex;gap:5px;align-items:center;font-size:12px}
             <button type="button" id="ttAddSlot" style="flex:1 1 100%;font-size:12px">+ 요일/시간 추가</button>
             <input id="ttRoom" placeholder="강의실 (예: 가천관 301)" style="flex:1 1 48%">
             <input id="ttProf" placeholder="교수명" style="flex:1 1 48%">
-            <label class="check" style="flex:1 1 48%">학점 <input id="ttCredit" type="number" min="0" max="30" step="0.5" value="3" style="flex:1" aria-label="학점"></label>
-            <label class="check" style="flex:1 1 48%">시수 <input id="ttHours" type="number" min="0" max="30" step="0.5" value="3" style="flex:1" aria-label="시수"></label>
+            <label class="check" style="flex:1 1 100%">학점 <input id="ttCredit" type="number" min="0" max="30" step="0.5" value="3" style="flex:1" aria-label="학점"></label>
             <div class="tt-color-row" style="flex:1 1 100%">
               <span class="sub">색상</span>
-              <input type="color" id="ttColor" value="#a98fe0" aria-label="강의 색상">
+              <input type="color" id="ttColor" value="#f5c218" aria-label="강의 색상">
               <div id="ttSwatches" class="row"></div>
             </div>
             <button class="primary" id="ttSubmit" style="flex:1 1 100%">시간표에 추가</button>
@@ -292,8 +329,17 @@ label.check{display:flex;gap:5px;align-items:center;font-size:12px}
         <div class="tt-wrap">
           <table class="tt-table" id="ttTable"></table>
         </div>
+        <div style="margin-top:18px">
+          <h2 style="margin-bottom:4px">시간 미정 과목</h2>
+          <div class="sub">장바구니에서 이 학기로 정한 과목이 자동으로 표시됩니다.</div>
+          <ul id="ttPlan"></ul>
+          <div id="ttOther" hidden>
+            <h3 style="margin-top:14px">학기 미정인 장바구니 과목</h3>
+            <ul id="ttOtherList"></ul>
+          </div>
+        </div>
         <div class="row" style="justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
-          <strong id="ttTotal" style="color:var(--deep)">총 0학점 · 0시수</strong>
+          <strong id="ttTotal" style="color:var(--deep)">총 0학점</strong>
           <span class="sub">시간표의 강의를 클릭하면 수정할 수 있습니다. (1교시 09:00~09:50, 2교시 10:00~10:50 … 50분 수업 / 10분 휴식 기준)</span>
         </div>
       </section>
@@ -314,11 +360,12 @@ const KEY = "gradPlanner.v1";
 const CATS = [["basic","기초교양",17],["majorReq","전공필수",21],["convergence","융합교양",11],
   ["majorSel","전공선택",39],["field","계열교양",12],["free","일반선택",20]];
 const GRADES = {"A+":[4.5,100],"A0":[4,94],"B+":[3.5,89],"B0":[3,84],"C+":[2.5,79],"C0":[2,74],"D+":[1.5,69],"D0":[1,64],"F":[0,0],"P":null};
+const AREA_COLORS = ["#d98200","#8a5a12","#2f9e8f","#e8643c","#d8548a","#3f7fd0"];
 const autoScore = g => GRADES[g] ? GRADES[g][1] : "";
 const TEACH = [["theory","교직이론",6,12,"8과목 중 6과목"],["literacy","교직소양",4,8,"4과목 모두"],
   ["field","학교현장실습",1,0,"교육실습 · 필수"],["service","교육봉사활동",1,0,"교육실습 · 필수"],["subject","교과교육",3,8,"3과목 8학점"]];
 const BASIC = ["basic","전공 기본이수교과목",7,21,"8과목 중 7과목"];
-const DOTS = ["#a98fe0","#7fd0d6","#f3c969","#ef9ab4","#8db8f2","#95d5b2","#f4a261","#b8a1d9"];
+const DOTS = ["#f5c218","#7fd0d6","#f3c969","#ef9ab4","#8db8f2","#95d5b2","#f4a261","#d9b08c"];
 const MAJOR_CATS = ["majorReq","majorSel"];
 const EXTRA = [["double","복수전공","hasDouble","doubleNeed","majDouble"],["minor","부전공","hasMinor","minorNeed","majMinor"]];
 const COURSE_DEFAULT = { major: "", teach: "", basic: false, grade: "", score: "", sem: "", done: false };
@@ -354,7 +401,6 @@ function clean(data) {
         ? item.slots.map(sl => ({ day: Number(sl.day), start: Number(sl.start), end: Number(sl.end) }))
         : [{ day: Number(item.day) || 0, start: Number(item.start) || 1, end: Number(item.end) || Number(item.start) || 1 }],
       credit: item.credit !== undefined && item.credit !== "" ? Number(item.credit) : 0,
-      hours: item.hours !== undefined && item.hours !== "" ? Number(item.hours) : 0
     })) : [],
     courses: data.courses.map(c => { const x = { ...COURSE_DEFAULT, ...c }; if (x.done && x.score === "") x.score = autoScore(x.grade); return x; })
   };
@@ -446,11 +492,28 @@ function renderReqs() {
   const extras = EXTRA.filter(x => state[x[2]]).map(([id, name, , needKey]) => ({ name, needKey, need: state[needKey],
     done: creditSum(doneList.filter(c => c.major === id)), all: creditSum(state.courses.filter(c => counts(c) && c.major === id)) }));
   const allMet = dT >= state.total && CATS.every(([id]) => done[id] >= state.req[id]) && extras.every(x => x.done >= x.need);
+  const clip = sum => CATS.map(([id]) => Math.min(sum[id], state.req[id]));
+  const got = clip(done), planned = clip(all);
+  const scale = Math.max(state.total, planned.reduce((a, b) => a + b, 0)) || 1;
+  const seg = (tag, value, color) => {
+    const node = el(tag);
+    node.style.width = value / scale * 100 + "%";
+    if (color) node.style.setProperty("--c", color);
+    return node;
+  };
+  const extraPlan = planned.reduce((a, b) => a + b, 0) - got.reduce((a, b) => a + b, 0);
   $("total").replaceChildren(
-    el("div", { className: "row" }, el("strong", { textContent: "총 이수 " + dT + " / " }),
-      numInput(state.total, v => state.total = v), el("span", { textContent: "학점" }),
-      el("span", { className: allMet ? "ok" : "sub", textContent: allMet ? "✅ 졸업 요건 충족" : "남은 학점 " + Math.max(0, state.total - dT) + " · 계획 포함 " + aT })),
-    bar(dT, aT, state.total));
+    el("div", { className: "hero-top" },
+      el("div", null,
+        el("div", { className: "hero-num", textContent: allMet ? "졸업 요건 충족" : dT >= state.total ? "영역 요건 확인 필요" : "졸업까지 " + (state.total - dT) + "학점" }),
+        el("div", { className: "sub", textContent: "이수 " + dT + "학점, 계획 포함 " + aT + "학점" })),
+      el("label", { className: "row sub" }, "졸업 기준", numInput(state.total, v => state.total = v), "학점")),
+    el("div", { className: "ruler" }, ...got.map((v, i) => seg("i", v, AREA_COLORS[i])), seg("b", extraPlan)),
+    el("div", { className: "legend" }, ...CATS.map(([, name], i) => {
+      const item = el("span", { textContent: name + " " + got[i] });
+      item.style.setProperty("--c", AREA_COLORS[i]);
+      return item;
+    })));
   const reqSum = CATS.reduce((s, [id]) => s + state.req[id], 0);
   if (reqSum !== state.total) $("total").append(el("div", { className: "warn", textContent: "영역별 합계(" + reqSum + ")가 총 졸업학점과 다릅니다." }));
   $("reqs").replaceChildren(...CATS.map(([id, name]) => {
@@ -750,7 +813,6 @@ function resetTtForm() {
   ttEditing = null;
   $("ttName").value = $("ttRoom").value = $("ttProf").value = "";
   $("ttCredit").value = "3";
-  $("ttHours").value = "3";
   $("ttSlots").replaceChildren(makeSlotRow({ day: 0, start: 1, end: 2 }));
   $("ttSubmit").textContent = "시간표에 추가";
   $("ttCancel").hidden = true;
@@ -765,12 +827,36 @@ function startTtEdit(item) {
   $("ttRoom").value = item.room || "";
   $("ttProf").value = item.prof || "";
   $("ttCredit").value = item.credit !== undefined && item.credit !== "" ? item.credit : "";
-  $("ttHours").value = item.hours !== undefined && item.hours !== "" ? item.hours : "";
   $("ttColor").value = item.color || DOTS[0];
   syncSwatches();
   $("ttSubmit").textContent = "수정 저장";
   $("ttCancel").hidden = false;
   $("ttName").focus();
+}
+function renderTtPlan(items, timedCredit) {
+  const placed = new Set(items.map(x => x.name.trim()));
+  const cart = state.courses.filter(c => !c.done);
+  const pending = cart.filter(c => c.sem === ttCurrentSem && !placed.has(c.name.trim()));
+  const others = cart.filter(c => !c.sem && !placed.has(c.name.trim()));
+  const row = (c, ...buttons) => el("li", null,
+    el("div", { className: "name" }, el("div", { textContent: c.name }),
+      el("div", { className: "sub", textContent: (c.major ? EXTRA.find(x => x[0] === c.major)[1] : catName(c.cat)) + " · " + c.credit + "학점" })),
+    ...buttons);
+  const button = (text, onclick) => el("button", { type: "button", textContent: text, onclick });
+  $("ttPlan").replaceChildren(...(pending.length ? pending.map(c => row(c,
+    button("시간 정하기", () => {
+      resetTtForm();
+      $("ttSem").value = ttCurrentSem;
+      $("ttName").value = c.name;
+      $("ttCredit").value = c.credit;
+      $("ttName").scrollIntoView({ block: "center" });
+      $("ttName").focus();
+    }),
+    button("빼기", () => { c.sem = ""; update(); }))) : [empty("시간 미정인 과목이 없습니다.")]));
+  $("ttOther").hidden = !others.length;
+  $("ttOtherList").replaceChildren(...others.map(c => row(c, button("이 학기로 가져오기", () => { c.sem = ttCurrentSem; update(); }))));
+  const pendingCredit = creditSum(pending);
+  $("ttTotal").textContent = "총 " + (timedCredit + pendingCredit) + "학점 (시간표 " + timedCredit + " + 시간 미정 " + pendingCredit + ")";
 }
 function renderTimetable() {
   fillTtControls();
@@ -825,9 +911,8 @@ function renderTimetable() {
   $("ttTable").replaceChildren(thead, tbody);
 
   const totalCr = items.reduce((s, x) => s + (Number(x.credit) || 0), 0);
-  const totalHr = items.reduce((s, x) => s + (Number(x.hours) || 0), 0);
-  $("ttListMeta").textContent = "등록된 강의 " + items.length + "개 · 총 " + totalCr + "학점 (" + totalHr + "시수)";
-  $("ttTotal").textContent = "총 이수 학점: " + totalCr + "학점 · " + totalHr + "시수";
+  $("ttListMeta").textContent = "등록된 강의 " + items.length + "개 · 총 " + totalCr + "학점";
+  renderTtPlan(items, totalCr);
   const sorted = [...items].sort((a, b) => {
     const sa = getSlots(a)[0], sb = getSlots(b)[0];
     return Number(sa.day) - Number(sb.day) || Number(sa.start) - Number(sb.start);
@@ -839,7 +924,7 @@ function renderTimetable() {
       const pText = sl.start === sl.end ? sl.start + "교시" : sl.start + "~" + sl.end + "교시";
       return DAYS[sl.day] + " " + pText;
     }).join(", ");
-    const crText = (Number(item.credit) || Number(item.hours)) ? (Number(item.credit) || 0) + "학점/" + (Number(item.hours) || 0) + "시수" : "";
+    const crText = Number(item.credit) ? Number(item.credit) + "학점" : "";
     const subParts = [slotText, crText, item.room, item.prof].filter(Boolean);
     return el("li", { className: "tt-list-item" }, dot,
       el("div", { className: "name" },
@@ -988,7 +1073,6 @@ $("ttForm").onsubmit = e => {
     room: $("ttRoom").value.trim(),
     prof: $("ttProf").value.trim(),
     credit: $("ttCredit").value !== "" ? Math.max(0, Number($("ttCredit").value)) : 0,
-    hours: $("ttHours").value !== "" ? Math.max(0, Number($("ttHours").value)) : 0,
     color: $("ttColor").value
   };
   const old = state.timetable.find(x => x.id === ttEditing);
@@ -1118,7 +1202,7 @@ window.addEventListener("online", pull);
 function showAccount() {
   $("loginForm").hidden = !!user;
   $("account").hidden = !user;
-  if (user) $("who").textContent = "☁️ " + user.email.split("@")[0] + " 님";
+  if (user) $("who").textContent = user.email.split("@")[0] + " 님";
 }
 const AUTH_ERRORS = {
   "auth/invalid-credential": "학번 또는 비밀번호가 맞지 않습니다.",
