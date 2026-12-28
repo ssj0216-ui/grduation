@@ -77,6 +77,12 @@ button.primary:hover{background:#e5b20a}
 .cal button.sel::before{background:var(--deep)}
 .cal button.l::before{left:calc(50% - 20px);border-top-left-radius:20px;border-bottom-left-radius:20px}
 .cal button.r::before{right:calc(50% - 20px);border-top-right-radius:20px;border-bottom-right-radius:20px}
+.cal button:hover,.cal button:focus-visible{z-index:5}
+.cal .tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);display:none;flex-direction:column;gap:4px;align-items:center;width:max-content;max-width:180px;pointer-events:none}
+.cal .tip i{font-style:normal;font-size:12px;font-weight:600;line-height:1.4;padding:4px 12px;border-radius:14px;box-shadow:0 4px 12px rgba(60,45,5,.2);max-width:100%;text-align:left;overflow-wrap:anywhere}
+.cal button:hover .tip,.cal button:focus-visible .tip{display:flex}
+.cal .tip.start{left:0;transform:none;align-items:flex-start}
+.cal .tip.end{left:auto;right:0;transform:none;align-items:flex-end}
 .events{border-left:1px solid var(--line);padding:22px}
 
 ul{list-style:none;padding:0;margin:8px 0 0}
@@ -724,13 +730,22 @@ function renderCalendar() {
     const from = sel ? selStart : day.length ? day[0].date : key;
     const to = sel ? selEnd : day.length ? endOf(day[0]) : key;
     const b = el("button", {
-      type: "button", textContent: d, title: day.map(e => e.title).join(", "),
+      type: "button", textContent: d,
       className: [key === today() && "today", sel && "sel", day.length && "has",
         (key === from || date.getDay() === 0 || d === 1) && "l",
         (key === to || date.getDay() === 6 || d === last) && "r"].filter(Boolean).join(" "),
       onclick: () => pick(key)
     });
     if (day.length) {
+      // 마우스를 올리면 일정 이름을 색 막대로 보여줍니다.
+      const col = date.getDay();
+      b.setAttribute("aria-label", d + "일, " + day.map(e => e.title).join(", "));
+      b.append(el("span", { className: "tip" + (col < 2 ? " start" : col > 4 ? " end" : "") }, ...day.map(e => {
+        const pill = el("i", { textContent: e.title });
+        pill.style.background = colorOf(e);
+        pill.style.color = inkOf(colorOf(e));
+        return pill;
+      })));
       b.style.setProperty("--dot", colorOf(day[0]));
       b.style.setProperty("--ink", inkOf(colorOf(day[0])));
     }
