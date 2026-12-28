@@ -55,6 +55,7 @@ button.primary:hover{background:#e5b20a}
 .reqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
 .req{background:var(--soft);border-radius:14px;padding:14px}
 .req input{width:56px;padding:1px 6px;border-radius:8px}
+.req input[type=checkbox]{width:15px;padding:0}
 .req .row{font-weight:700;font-size:18px;margin-top:6px;gap:5px}
 .req .row input{font-size:13px;font-weight:500}
 .big{font-size:25px;font-weight:800;color:var(--deep);letter-spacing:-.02em;margin:2px 0}
@@ -229,6 +230,8 @@ body{padding:16px 10px 32px}
       <h2>교직이수 현황</h2>
       <div id="teachSummary" style="margin-bottom:10px"></div>
       <div class="reqs" id="teach"></div>
+      <h3 style="margin-top:18px;font-size:15px">필수 확인 사항 (학점 외)</h3>
+      <div class="reqs" id="certs" style="margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
       <div class="sub" style="margin-top:8px">등급을 고르면 점수가 자동 입력됩니다 (A+ 100, A0 94, B+ 89, B0 84, C+ 79, C0 74, D+ 69, D0 64, F 0). 성적표 점수가 다르면 직접 고치세요.</div>
     </section>
 
@@ -389,6 +392,7 @@ const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.get
 
 function defaults() {
   return {
+    certs: { cpr: ["",""], aptitude: ["",""], gender: ["",""], license: "", licenseDone: false, apply: false, crime: false, drug: false },
     total: 120, overflow: true, hasDouble: false, hasMinor: false, doubleNeed: 30, minorNeed: 20,
     req: Object.fromEntries(CATS.map(c => [c[0], c[2]])),
     sems: [1,2,3,4].flatMap(y => [1,2].map(s => ({ id: y + "-" + s, name: y + "학년 " + s + "학기" }))),
@@ -553,6 +557,46 @@ function renderGpa() {
     }));
 }
 
+function renderCerts() {
+  const c = state.certs;
+  let allMet = true;
+  const card = (title, note, met, ...body) => {
+    if (!met) allMet = false;
+    return el("div", { className: "req" }, el("h3", { textContent: title }), el("div", { className: "sub", textContent: note }),
+      ...body, el("div", { className: met ? "ok" : "sub", textContent: met ? "✅ 완료" : "미완료", style: "margin-top:6px" }));
+  };
+  const check = (key, text) => el("label", { className: "check", style: "margin-top:8px" },
+    el("input", { type: "checkbox", checked: c[key], onchange: e => { c[key] = e.target.checked; update(); } }), text);
+  // 2회 항목: 같은 학기(성인지 교육은 같은 학년)를 두 번 고를 수 없습니다.
+  const twice = (key, title, note, options, limit) => {
+    const picks = [0, 1].map(i => {
+      const select = el("select", { ariaLabel: title + " " + (i + 1) + "회", style: "width:100%;margin-top:6px", onchange: e => {
+        if (e.target.value && c[key][1 - i] === e.target.value) { alert(limit + " 1회만 인정됩니다."); e.target.value = c[key][i]; return; }
+        c[key][i] = e.target.value; update();
+      } }, el("option", { value: "", textContent: (i + 1) + "회: 미이수" }),
+        ...options.map(([value, name]) => el("option", { value, textContent: (i + 1) + "회: " + name })));
+      if (c[key][i] && !options.some(o => o[0] === c[key][i])) select.append(el("option", { value: c[key][i], textContent: (i + 1) + "회: 삭제된 학기" }));
+      select.value = c[key][i];
+      return select;
+    });
+    return card(title, note + " · " + c[key].filter(Boolean).length + " / 2회", c[key].filter(Boolean).length >= 2, ...picks);
+  };
+  const sems = state.sems.map(s => [s.id, s.name]);
+  const years = [1, 2, 3, 4, 5, 6].map(y => [String(y), y + "학년"]);
+  const license = el("select", { ariaLabel: "면허증 종류", style: "width:100%;margin-top:6px", onchange: e => { c.license = e.target.value; c.licenseDone = false; update(); } },
+    ...[["", "해당 없음"], ["영양사", "영양사"], ["간호사", "간호사"]].map(([value, name]) => el("option", { value, textContent: name })));
+  license.value = c.license;
+  $("certs").replaceChildren(
+    twice("cpr", "응급처치 및 심폐소생술", "학기당 1회 인정", sems, "학기당"),
+    twice("aptitude", "교직 적성 및 인성검사", "2회 합격, 학기당 1회 인정", sems, "학기당"),
+    twice("gender", "성인지 교육", "연간 1회 인정", years, "연간"),
+    card("면허증", "영양·보건 계열만 선택", !c.license || c.licenseDone, license, ...(c.license ? [check("licenseDone", c.license + " 면허 취득")] : [])),
+    card("무시험검정원서", "졸업 마지막 학기의 정해진 기간에 제출", c.apply, check("apply", "원서 제출")),
+    card("성범죄 이력 확인", "결격사유 확인", c.crime, check("crime", "개인정보제공 동의서 제출")),
+    card("마약류 중독 확인", "결격사유 확인 (마약·대마·향정신성의약품)", c.drug, check("drug", "의사 진단서 제출")));
+  return allMet;
+}
+
 function renderTeach() {
   let allMet = true;
   const cards = [...TEACH, BASIC].map(([id, name, needN, needC, note]) => {
@@ -566,16 +610,18 @@ function renderTeach() {
       el("div", { className: met ? "ok" : "sub", textContent: met ? "✅ 충족" : planMet ? "계획상 충족" : "미충족" }));
     return card;
   });
-  [["전공과목 평균", isMajor, 75], ["교직과목 평균", isTeaching, 80]].forEach(([name, filter, min]) => {
+  [["전공 승인기준", isMajor, 75, 50], ["교직과목 평균", isTeaching, 80, 0]].forEach(([name, filter, min, minCredit]) => {
     const list = state.courses.filter(filter);
     const v = score100(list);
-    const met = v !== null && v >= min;
+    const earned = creditSum(list.filter(passed));
+    const met = v !== null && v >= min && earned >= minCredit;
     if (!met) allMet = false;
     cards.push(statCard(name, (v === null ? "-" : v.toFixed(1)) + " / 100",
-      "기준 " + min + "점 이상 · " + (v === null ? "성적 없음" : (met ? "충족" : "미달")),
+      (minCredit ? earned + " / " + minCredit + "학점 · " : "") + "평균 " + min + "점 이상 · " + (v === null ? "성적 없음" : met ? "충족" : "미충족"),
       v === null ? "sub" : met ? "ok" : "warn"));
   });
   $("teach").replaceChildren(...cards);
+  if (!renderCerts()) allMet = false;
   $("teachSummary").replaceChildren(el("strong", { className: allMet ? "ok" : "sub", textContent: allMet ? "✅ 입력 기준 교직이수 요건 충족" : "아직 충족하지 못한 요건이 있습니다." }));
 }
 
