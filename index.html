@@ -126,6 +126,11 @@ details.card[open] summary::before{content:"▾"}
 .tt-color-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .tt-swatch{width:24px;height:24px;border-radius:50%;border:2px solid transparent;padding:0}
 .tt-swatch.on{border-color:var(--text)}
+.themes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.theme{display:flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:12px}
+.theme i{width:12px;height:12px;border-radius:50%;margin-right:-3px;border:1px solid #fff}
+.theme i+span{margin-left:9px}
+.theme.on,.theme.on:hover{border-color:var(--text);background:var(--soft);font-weight:700}
 .tt-list-item{display:flex;gap:8px;align-items:center}
 .tt-dot{width:10px;height:10px;border-radius:50%;flex:none}
 .tt-slots{display:flex;flex-direction:column;gap:6px;width:100%}
@@ -310,7 +315,7 @@ body{padding:16px 10px 32px}
             <input id="ttRoom" placeholder="강의실 (예: 가천관 301)" style="flex:1 1 48%">
             <input id="ttProf" placeholder="교수명" style="flex:1 1 48%">
             <label class="check" style="flex:1 1 100%">학점 <input id="ttCredit" type="number" min="0" max="30" step="0.5" value="3" style="flex:1" aria-label="학점"></label>
-            <div class="tt-color-row" style="flex:1 1 100%">
+            <div class="tt-color-row" id="ttManual" style="flex:1 1 100%">
               <span class="sub">색상</span>
               <input type="color" id="ttColor" value="#f5c218" aria-label="강의 색상">
               <div id="ttSwatches" class="row"></div>
@@ -335,6 +340,7 @@ body{padding:16px 10px 32px}
             <button type="button" id="ttClearSem">현재 학기 비우기</button>
           </div>
         </div>
+        <div class="themes" id="ttThemes" role="group" aria-label="시간표 색상 테마"></div>
         <div class="tt-wrap">
           <table class="tt-table" id="ttTable"></table>
         </div>
@@ -393,6 +399,7 @@ const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.get
 function defaults() {
   return {
     certs: { cpr: ["",""], aptitude: ["",""], gender: ["",""], license: "", licenseDone: false, apply: false, crime: false, drug: false },
+    ttTheme: "",
     total: 120, overflow: true, hasDouble: false, hasMinor: false, doubleNeed: 30, minorNeed: 20,
     req: Object.fromEntries(CATS.map(c => [c[0], c[2]])),
     sems: [1,2,3,4].flatMap(y => [1,2].map(s => ({ id: y + "-" + s, name: y + "학년 " + s + "학기" }))),
@@ -919,7 +926,36 @@ function renderTtPlan(items, timedCredit) {
   const pendingCredit = creditSum(pending);
   $("ttTotal").textContent = "총 " + (timedCredit + pendingCredit) + "학점 (시간표 " + timedCredit + " + 시간 미정 " + pendingCredit + ")";
 }
+const TT_THEMES = [
+  ["sakura", "벚꽃", ["#f7a8c4","#fbc9d9","#e9789f","#fde0e8","#d9608a","#f4b6b0","#c98bb0","#ffd6e0"]],
+  ["ocean", "심해", ["#0b3a63","#14618a","#1f8a9e","#0f2747","#3aa6b0","#2b4c8c","#7cc6cc","#105257"]],
+  ["forest", "숲", ["#2f6b4f","#7fa46a","#b5cf8f","#1f4d3a","#5b8c5a","#d8e4b0","#8a7a4f","#3f8f7a"]],
+  ["sunset", "노을", ["#f26b4e","#f8a35c","#ffd07a","#d94f70","#a6498f","#6d4a91","#ffb199","#c4453c"]],
+  ["lavender", "라벤더", ["#9b86d9","#c3b4ee","#7a62c4","#e2d9f8","#b58ac9","#8f9be0","#d9b8e6","#64519e"]],
+  ["lemon", "레몬", ["#f5c218","#ffe169","#fff0ad","#e59f0c","#ffd23f","#c9d65a","#f7b05b","#fbe7c0"]],
+  ["mint", "민트 소다", ["#6fd3bd","#b4ece0","#8fd0f0","#d3f3ea","#4bb3b0","#a8d8ff","#c9efc4","#5c9fd6"]],
+  ["choco", "초콜릿", ["#5a3a2e","#8b5e45","#b98a68","#dcbb9b","#3f2a24","#a0644a","#efdcc5","#7a6055"]]
+];
+// 테마를 고르면 같은 과목은 같은 색으로 자동 지정합니다. 직접 고른 색은 지우지 않습니다.
+function ttColorOf(item) {
+  const theme = TT_THEMES.find(t => t[0] === state.ttTheme);
+  if (!theme) return /^#[0-9a-f]{6}$/i.test(item.color) ? item.color : DOTS[0];
+  const names = [...new Set(state.timetable.filter(x => x.sem === item.sem).map(x => x.name.trim()))];
+  return theme[2][names.indexOf(item.name.trim()) % theme[2].length];
+}
+function renderTtThemes() {
+  $("ttThemes").replaceChildren(...[["", "직접 지정", []], ...TT_THEMES].map(([id, name, colors]) => {
+    const on = (TT_THEMES.some(t => t[0] === state.ttTheme) ? state.ttTheme : "") === id;
+    const chip = el("button", { type: "button", className: "theme" + (on ? " on" : ""), onclick: () => { state.ttTheme = id; update(); } },
+      ...colors.slice(0, 4).map(color => { const dot = el("i"); dot.style.background = color; return dot; }),
+      el("span", { textContent: name }));
+    chip.setAttribute("aria-pressed", on);
+    return chip;
+  }));
+  $("ttManual").hidden = TT_THEMES.some(t => t[0] === state.ttTheme);
+}
 function renderTimetable() {
+  renderTtThemes();
   fillTtControls();
   const semObj = state.sems.find(s => s.id === ttCurrentSem);
   $("ttHeading").textContent = (semObj ? semObj.name + " " : "") + "주간 시간표";
@@ -951,7 +987,7 @@ function renderTimetable() {
         const { item } = block;
         const span = Math.max(1, Math.min(lastPeriod, block.end) - block.start + 1);
         for (let k = p + 1; k < p + span; k++) covered.add(d + "-" + k);
-        const bg = /^#[0-9a-f]{6}$/i.test(item.color) ? item.color : DOTS[0];
+        const bg = ttColorOf(item);
         const cell = el("div", {
           className: "tt-cell",
           title: "클릭해서 수정",
@@ -980,7 +1016,7 @@ function renderTimetable() {
   });
   $("ttList").replaceChildren(...(sorted.length ? sorted.map(item => {
     const dot = el("span", { className: "tt-dot" });
-    dot.style.background = /^#[0-9a-f]{6}$/i.test(item.color) ? item.color : DOTS[0];
+    dot.style.background = ttColorOf(item);
     const slotText = getSlots(item).map(sl => {
       const pText = sl.start === sl.end ? sl.start + "교시" : sl.start + "~" + sl.end + "교시";
       return DAYS[sl.day] + " " + pText;
