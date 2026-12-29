@@ -15,7 +15,7 @@
 @font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');font-weight:900;font-display:swap}
 
-:root{color-scheme:light;--bg:#fbf9f1;--card:#fff;--text:#2f2a1c;--sub:#7a735f;--line:#eee8d6;--soft:#fdf8e6;--main:#f5c218;--deep:#8a6100;--plan:#fbe59a;--ok:#1d7a55;--warn:#bd3b4c;--plum:#ffdc55;--r:18px;--r2:11px}
+:root{color-scheme:light;--field:#fff;--glass:rgba(255,255,255,.65);--stripe:rgba(90,70,10,.4);--track:#f3eed9;--tag:#fcefb8;--hover:#e5b20a;--ink2:#5f4c0c;--on-main:#2f2a1c;--bg:#fbf9f1;--card:#fff;--text:#2f2a1c;--sub:#7a735f;--line:#eee8d6;--soft:#fdf8e6;--main:#f5c218;--deep:#8a6100;--plan:#fbe59a;--ok:#1d7a55;--warn:#bd3b4c;--plum:#ffdc55;--r:18px;--r2:11px}
 *{box-sizing:border-box}
 body{margin:0;padding:28px 18px 48px;background:var(--bg);color:var(--text);font:14px/1.6 'Paperozi',system-ui,-apple-system,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
 .wrap{max-width:1180px;margin:0 auto}
@@ -24,33 +24,33 @@ h2{font-size:17px;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
 h3{font-size:13px;margin:0;font-weight:600}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px}
-input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:7px 11px;min-width:0}
+input,select,button{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:var(--r2);padding:7px 11px;min-width:0}
 input[type=checkbox]{accent-color:var(--deep);width:15px;height:15px;margin:0;flex:none}
 input[type=color]{width:34px;height:30px;padding:3px;flex:none;cursor:pointer}
 button{cursor:pointer;font-weight:500}
 button:hover{border-color:var(--plan)}
-button.primary{background:var(--main);border-color:var(--main);color:var(--text);font-weight:700}
-button.primary:hover{background:#e5b20a}
+button.primary{background:var(--main);border-color:var(--main);color:var(--on-main);font-weight:700}
+button.primary:hover{background:var(--hover)}
 :focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sub{color:var(--sub);font-size:12px}.ok{color:var(--ok);font-size:12px;font-weight:600}.warn{color:var(--warn)}
 .sync{padding:12px 18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
 
-.page-nav{display:flex;gap:2px;background:#f3eed9;padding:4px;border-radius:999px}
+.page-nav{display:flex;gap:2px;background:var(--track);padding:4px;border-radius:999px}
 .page-nav button{border:0;background:transparent;padding:8px 20px;border-radius:999px;color:var(--sub);font-weight:600}
-.page-nav button.on{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(90,70,10,.14)}
+.page-nav button.on{background:var(--field);color:var(--deep);box-shadow:0 2px 8px rgba(90,70,10,.14)}
 
 .hero{background:var(--plum);color:var(--text);border:0;padding:28px}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
 .hero-num{font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
-.hero .sub{color:#5f4c0c;font-size:13px}
-.hero input{width:68px;background:rgba(255,255,255,.65);border-color:rgba(90,70,10,.18);color:var(--text);padding:3px 8px}
-.ruler{display:flex;gap:2px;height:16px;margin-top:18px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.7)}
+.hero .sub{color:var(--ink2);font-size:13px}
+.hero input{width:68px;background:var(--glass);border-color:rgba(90,70,10,.18);color:var(--text);padding:3px 8px}
+.ruler{display:flex;gap:2px;height:16px;margin-top:18px;border-radius:999px;overflow:hidden;background:var(--glass)}
 .ruler i{background:var(--c)}
-.ruler b{background:repeating-linear-gradient(135deg,rgba(90,70,10,.4) 0 3px,transparent 3px 7px)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:12px;color:#4a3c0c}
+.ruler b{background:repeating-linear-gradient(135deg,var(--stripe) 0 3px,transparent 3px 7px)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:12px;color:var(--ink2)}
 .legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:6px;background:var(--c)}
-.hero .warn{color:#9c1f38;font-size:12px}
+.hero .warn{color:var(--warn);font-size:12px}
 
 .reqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
 .req{background:var(--soft);border-radius:14px;padding:14px}
@@ -59,21 +59,21 @@ button.primary:hover{background:#e5b20a}
 .req .row{font-weight:700;font-size:18px;margin-top:6px;gap:5px}
 .req .row input{font-size:13px;font-weight:500}
 .big{font-size:25px;font-weight:800;color:var(--deep);letter-spacing:-.02em;margin:2px 0}
-.bar{display:flex;height:5px;background:#efe9d3;border-radius:9px;overflow:hidden;margin:9px 0 6px}
+.bar{display:flex;height:5px;background:var(--track);border-radius:9px;overflow:hidden;margin:9px 0 6px}
 .bar i{background:var(--main)}.bar b{background:var(--plan)}
 
 .planner{display:grid;grid-template-columns:132px minmax(0,1fr) 310px;padding:0;overflow:hidden}
 .side{background:var(--plum);color:var(--text);padding:18px 10px}
 .side button{background:none;border:0;color:var(--text)}
 .side .year{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:16px}
-.months button{display:block;width:100%;padding:5px 8px;font-size:13px;color:#5f4c0c}
-.months button.on{background:#fff;color:var(--deep);font-weight:700}
+.months button{display:block;width:100%;padding:5px 8px;font-size:13px;color:var(--ink2)}
+.months button.on{background:var(--field);color:var(--deep);font-weight:700}
 .calbox{padding:24px 18px}.calbox h2{text-align:center;font-size:24px;font-weight:800}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 0;text-align:center;user-select:none}
 .cal span{font-size:12px;color:var(--sub)}
 .cal button{border:0;background:none;height:40px;padding:0;border-radius:0;position:relative;z-index:0}
 .cal button.today{font-weight:800;text-decoration:underline;text-underline-offset:4px}
-.cal button.has{color:var(--ink,#fff)}.cal button.sel{color:#fff}
+.cal button.has{color:var(--ink,#fff)}.cal button.sel{color:var(--card)}
 .cal button.has::before,.cal button.sel::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;right:0;background:var(--dot)}
 .cal button.sel::before{background:var(--deep)}
 .cal button.l::before{left:calc(50% - 20px);border-top-left-radius:20px;border-bottom-left-radius:20px}
@@ -94,13 +94,13 @@ li.course{display:block}
 li.course .row{margin-bottom:5px;gap:6px 10px}
 li.course select,li.course input[type=number]{font-size:12px;padding:3px 7px;border-radius:8px}
 li.course input[type=number]{width:66px}
-.tag{display:inline-block;background:#fcefb8;color:var(--deep);border-radius:99px;padding:0 9px;font-size:11px;margin-left:6px}
+.tag{display:inline-block;background:var(--tag);color:var(--deep);border-radius:99px;padding:0 9px;font-size:11px;margin-left:6px}
 .x{border:0;background:none;color:var(--sub);padding:3px 7px}
 .x:hover{color:var(--warn);background:var(--soft)}
 .layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:16px;align-items:start}
-.tabs{display:flex;gap:2px;background:#f3eed9;padding:4px;border-radius:999px;margin-bottom:14px}
+.tabs{display:flex;gap:2px;background:var(--track);padding:4px;border-radius:999px;margin-bottom:14px}
 .tabs button{flex:1;border:0;border-radius:999px;background:none;color:var(--sub);font-weight:600}
-.tabs button.on{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(90,70,10,.14)}
+.tabs button.on{background:var(--field);color:var(--deep);box-shadow:0 2px 8px rgba(90,70,10,.14)}
 .sems{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;align-items:start}
 .sems .card{margin:0;padding:14px 16px;border-radius:14px}
 .add-sem-box{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:12px}
@@ -111,7 +111,7 @@ details.card summary::before{content:"▸";color:var(--main)}
 details.card[open] summary::before{content:"▾"}
 
 .tt-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
-.tt-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:600px;background:#fff}
+.tt-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:600px;background:var(--field)}
 .tt-table th,.tt-table td{border:1px solid var(--line);text-align:center;vertical-align:top;padding:0}
 .tt-table tr>:first-child{border-left:0}.tt-table tr>:last-child{border-right:0}
 .tt-table thead th{border-top:0;padding:10px 4px;background:var(--soft);font-size:13px;font-weight:700}
@@ -149,6 +149,11 @@ body{padding:16px 10px 32px}
 .reqs{grid-template-columns:repeat(2,minmax(0,1fr))}.req{padding:12px}.big{font-size:21px}
 .page-nav{width:100%}.page-nav button{flex:1;padding:8px 4px}
 }
+.ui-theme{position:relative}
+.ui-theme summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--field);border-radius:var(--r2);padding:7px 11px;font-weight:500}
+.ui-theme summary::-webkit-details-marker{display:none}
+.ui-theme .themes{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:250px;margin:0;padding:12px;background:var(--field);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.14)}
+@media (max-width:900px){.ui-theme .themes{right:auto;left:0}}
 </style>
 </head>
 <body>
@@ -161,6 +166,11 @@ body{padding:16px 10px 32px}
     <button type="button" data-page="timetable">시간표</button>
   </nav>
     <div class="row">
+      <button type="button" id="darkToggle"></button>
+      <details class="ui-theme" id="uiTheme">
+        <summary>화면 색상</summary>
+        <div class="themes" id="uiThemes" role="group" aria-label="화면 색상"></div>
+      </details>
       <button id="export">백업 저장</button>
       <button id="importBtn">백업 불러오기</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -400,7 +410,7 @@ function defaults() {
   return {
     certs: { cpr: ["",""], aptitude: ["",""], gender: ["",""], license: "", licenseDone: false, apply: false, crime: false, drug: false },
     ttTheme: "",
-    total: 120, overflow: true, hasDouble: false, hasMinor: false, doubleNeed: 30, minorNeed: 20,
+    total: 120, overflow: true, dark: false, uiTheme: "lemon", hasDouble: false, hasMinor: false, doubleNeed: 30, minorNeed: 20,
     req: Object.fromEntries(CATS.map(c => [c[0], c[2]])),
     sems: [1,2,3,4].flatMap(y => [1,2].map(s => ({ id: y + "-" + s, name: y + "학년 " + s + "학기" }))),
     courses: [], events: [], timetable: []
@@ -943,6 +953,45 @@ function ttColorOf(item) {
   const names = [...new Set(state.timetable.filter(x => x.sem === item.sem).map(x => x.name.trim()))];
   return theme[2][names.indexOf(item.name.trim()) % theme[2].length];
 }
+const UI_VARS = ["bg","line","soft","main","hover","deep","plan","plum","text","sub","ink2","track","tag","on-main"];
+const UI_THEMES = [
+  ["lemon","레몬","#fbf9f1 #eee8d6 #fdf8e6 #f5c218 #e5b20a #8a6100 #fbe59a #ffdc55 #2f2a1c #7a735f #5f4c0c #f3eed9 #fcefb8 #2f2a1c"],
+  ["sakura","벚꽃","#fdf6f8 #f4e1e7 #fdeef3 #f29bb8 #e98aaa #a63a62 #f9cbda #ffd3e0 #38232b #86666f #6e2b45 #f7e6ec #fbdbe6 #38232b"],
+  ["ocean","심해","#f1f6f9 #d8e6ee #e8f2f7 #14618a #0f4f72 #0b4468 #a9d3e4 #b9e0ee #142a3a #56707f #164259 #dfebf1 #d0eaf3 #ffffff"],
+  ["forest","숲","#f4f7f1 #e0e8d9 #edf3e7 #3f7a55 #336446 #2c5c3e #bcd6b0 #cfe5bd #23301f #66735f #2f4a2a #e6eddf #dcecd0 #ffffff"],
+  ["sunset","노을","#fdf6f1 #f3e2d7 #fdeee5 #f26b4e #e05a3e #a8391f #fbc3ae #ffc7a6 #3a241d #85685e #6e2f1c #f6e7de #fdddce #2b130c"],
+  ["lavender","라벤더","#f6f4fc #e8e4f4 #f3f0fc #7a62c4 #6750ad #53409a #d0c5f2 #ddd3fa #2a2440 #74708a #43347a #ece8f7 #e9e2fb #ffffff"],
+  ["mint","민트 소다","#f2faf8 #d9ede8 #e7f7f3 #4cc3ab #3bb198 #0f6b5b #b5e8dc #bdeee2 #17322d #587770 #14564a #e2f1ed #cff1e9 #0c2b25"],
+  ["choco","초콜릿","#f9f5f1 #eaded3 #f5ede6 #7a5240 #654234 #5e3b2c #dcc3ae #e9d3bf #33231b #7d695d #57392b #efe5dc #f0dfd0 #ffffff"]
+];
+function renderUiTheme() {
+  const theme = UI_THEMES.find(t => t[0] === state.uiTheme) || UI_THEMES[0];
+  const values = theme[2].split(" ");
+  const root = document.documentElement.style;
+  UI_VARS.forEach((name, i) => root.setProperty("--" + name, values[i]));
+  // 다크 모드는 고른 테마의 대표색을 어두운 바탕에 섞어 만듭니다.
+  const accent = values[3];
+  const mix = (percent, base) => "color-mix(in srgb, " + accent + " " + percent + "%, " + base + ")";
+  const dark = {
+    bg: mix(5, "#111114"), card: mix(6, "#1b1b20"), field: mix(8, "#222228"), soft: mix(10, "#25252b"), line: mix(15, "#34343c"),
+    text: "#eeedf2", sub: "#a7a5b2", ink2: "#dcdae4", deep: mix(55, "#ffffff"), plan: mix(35, "#2c2c34"), plum: mix(22, "#1d1d23"),
+    track: mix(10, "#2a2a31"), tag: mix(25, "#2a2a31"), ok: "#6fd3a8", warn: "#ff93ab",
+    glass: "rgba(255,255,255,.1)", stripe: "rgba(255,255,255,.4)"
+  };
+  Object.entries(dark).forEach(([name, value]) => {
+    if (state.dark) root.setProperty("--" + name, value);
+    else if (!UI_VARS.includes(name)) root.removeProperty("--" + name);
+  });
+  root.colorScheme = state.dark ? "dark" : "light";
+  $("darkToggle").textContent = state.dark ? "라이트 모드" : "다크 모드";
+  $("uiThemes").replaceChildren(...UI_THEMES.map(([id, name, colors]) => {
+    const chip = el("button", { type: "button", className: "theme" + (id === theme[0] ? " on" : ""), onclick: () => { state.uiTheme = id; $("uiTheme").open = false; update(); } },
+      ...[7, 3, 5].map(n => { const dot = el("i"); dot.style.background = colors.split(" ")[n]; return dot; }),
+      el("span", { textContent: name }));
+    chip.setAttribute("aria-pressed", id === theme[0]);
+    return chip;
+  }));
+}
 function renderTtThemes() {
   $("ttThemes").replaceChildren(...[["", "직접 지정", []], ...TT_THEMES].map(([id, name, colors]) => {
     const on = (TT_THEMES.some(t => t[0] === state.ttTheme) ? state.ttTheme : "") === id;
@@ -1039,6 +1088,7 @@ function renderTimetable() {
 }
 
 function render() {
+  renderUiTheme();
   $("overflow").checked = state.overflow;
   EXTRA.forEach(x => $(x[2]).checked = state[x[2]]);
   renderGpa();
@@ -1103,6 +1153,7 @@ $("majMain").onchange = e => {
   if (!e.target.checked && MAJOR_CATS.includes($("cCat").value)) { $("cCat").value = "free"; $("cBasic").checked = false; }
 };
 $("cCat").onchange = () => showMajor(MAJOR_CATS.includes($("cCat").value) ? "main" : "");
+$("darkToggle").onclick = () => { state.dark = !state.dark; update(); };
 $("overflow").onchange = e => { state.overflow = e.target.checked; update(); };
 $("openAll").onclick = () => { closed.clear(); saveClosed(); renderCourses(); };
 $("closeAll").onclick = () => { closed = new Set(state.sems.map(s => s.id)); saveClosed(); renderCourses(); };
