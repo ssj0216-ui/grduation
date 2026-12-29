@@ -131,6 +131,13 @@ details.card[open] summary::before{content:"▾"}
 .theme i{width:12px;height:12px;border-radius:50%;margin-right:-3px;border:1px solid #fff}
 .theme i+span{margin-left:9px}
 .theme.on,.theme.on:hover{border-color:var(--text);background:var(--soft);font-weight:700}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:16px}
+.links li{background:var(--soft);border:0;border-radius:14px;padding:10px 10px 10px 12px;gap:2px}
+.links li.sub{grid-column:1/-1;padding:16px}
+.links a{display:flex;gap:11px;align-items:center;flex:1;min-width:0;color:inherit;text-decoration:none}
+.links a b{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--plum);font-size:16px}
+.links .name{display:flex;flex-direction:column;min-width:0}
+.links .name>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tt-list-item{display:flex;gap:8px;align-items:center}
 .tt-dot{width:10px;height:10px;border-radius:50%;flex:none}
 .tt-slots{display:flex;flex-direction:column;gap:6px;width:100%}
@@ -164,6 +171,7 @@ body{padding:16px 10px 32px}
     <button type="button" data-page="grad" class="on">졸업 요건</button>
     <button type="button" data-page="calendar">캘린더</button>
     <button type="button" data-page="timetable">시간표</button>
+    <button type="button" data-page="links">링크함</button>
   </nav>
     <div class="row">
       <button type="button" id="darkToggle"></button>
@@ -312,6 +320,19 @@ body{padding:16px 10px 32px}
   </div>
 
   <!-- 페이지 3: 시간표 -->
+  <div id="page-links" hidden>
+    <section class="card">
+      <h2>링크함</h2>
+      <form id="linkForm" class="row">
+        <input id="linkName" placeholder="이름 (예: 학교 포털)" maxlength="60" style="flex:1 1 200px">
+        <input id="linkUrl" placeholder="링크 붙여넣기" inputmode="url" autocomplete="off" required style="flex:3 1 260px">
+        <button class="primary" id="linkSubmit">링크 추가</button>
+        <button type="button" id="linkCancel" hidden>수정 취소</button>
+      </form>
+      <ul class="links" id="linkList"></ul>
+    </section>
+  </div>
+
   <div id="page-timetable" hidden>
     <div class="layout">
       <div>
@@ -410,6 +431,7 @@ function defaults() {
   return {
     certs: { cpr: ["",""], aptitude: ["",""], gender: ["",""], license: "", licenseDone: false, apply: false, crime: false, drug: false },
     ttTheme: "",
+    links: [],
     total: 120, overflow: true, dark: false, uiTheme: "lemon", hasDouble: false, hasMinor: false, doubleNeed: 30, minorNeed: 20,
     req: Object.fromEntries(CATS.map(c => [c[0], c[2]])),
     sems: [1,2,3,4].flatMap(y => [1,2].map(s => ({ id: y + "-" + s, name: y + "학년 " + s + "학기" }))),
@@ -452,12 +474,13 @@ const catName = id => (CATS.find(c => c[0] === id) || [0, "기타"])[1];
 /* 페이지 전환 */
 let activePage = localStorage.getItem(KEY + ".page") || "grad";
 function showPage(page) {
-  if (!["grad", "calendar", "timetable"].includes(page)) page = "grad";
+  if (!["grad", "calendar", "timetable", "links"].includes(page)) page = "grad";
   activePage = page;
   try { localStorage.setItem(KEY + ".page", page); } catch (e) {}
   $("page-grad").hidden = page !== "grad";
   $("page-calendar").hidden = page !== "calendar";
   $("page-timetable").hidden = page !== "timetable";
+  $("page-links").hidden = page !== "links";
   document.querySelectorAll(".page-nav button").forEach(b => {
     b.className = b.dataset.page === page ? "on" : "";
   });
@@ -1087,7 +1110,66 @@ function renderTimetable() {
   }) : [empty("등록된 강의가 없습니다.")]));
 }
 
+/* 링크함 */
+let linkEditing = null;
+// http, https 주소만 허용합니다. 앞부분을 생략하면 https://를 붙입니다.
+function toUrl(text) {
+  let value = String(text || "").trim();
+  if (!value || /\s/.test(value)) return null;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(value) || /^[^/:]+:\d+(\/|$)/.test(value)) value = "https://" + value;
+  try {
+    const url = new URL(value);
+    return /^https?:$/.test(url.protocol) && (url.hostname.includes(".") || url.hostname === "localhost") ? url : null;
+  } catch (e) { return null; }
+}
+function resetLinkForm() {
+  linkEditing = null;
+  $("linkName").value = $("linkUrl").value = "";
+  $("linkSubmit").textContent = "링크 추가";
+  $("linkCancel").hidden = true;
+}
+function renderLinks() {
+  const items = state.links.map((link, i) => {
+    const url = toUrl(link.url);
+    if (!url) return null;
+    const move = () => { state.links.splice(i, 1); state.links.splice(i - 1, 0, link); update(); };
+    const up = el("button", { type: "button", className: "x", textContent: "↑", title: "앞으로 옮기기", onclick: move });
+    up.hidden = i === 0;
+    return el("li", null,
+      el("a", { href: url.href, target: "_blank", rel: "noopener noreferrer" },
+        el("b", { textContent: Array.from(link.name)[0] || "?" }),
+        el("span", { className: "name" }, el("span", { textContent: link.name }),
+          el("span", { className: "sub", textContent: url.hostname.replace(/^www\./, "") }))),
+      up,
+      el("button", { type: "button", className: "x", textContent: "✎", title: "수정", onclick: () => {
+        linkEditing = link.id;
+        $("linkName").value = link.name; $("linkUrl").value = link.url;
+        $("linkSubmit").textContent = "수정 저장"; $("linkCancel").hidden = false;
+        $("linkName").focus();
+      } }),
+      delBtn(() => {
+        if (!confirm("'" + link.name + "' 링크를 삭제할까요?")) return;
+        state.links = state.links.filter(x => x !== link);
+        if (linkEditing === link.id) resetLinkForm();
+        update();
+      }));
+  }).filter(Boolean);
+  $("linkList").replaceChildren(...(items.length ? items : [empty("자주 가는 사이트의 주소를 붙여넣고 '링크 추가'를 누르세요.")]));
+}
+$("linkCancel").onclick = resetLinkForm;
+$("linkForm").onsubmit = e => {
+  e.preventDefault();
+  const url = toUrl($("linkUrl").value);
+  if (!url) return alert("주소를 다시 확인해 주세요. 예: https://www.google.com");
+  const data = { name: $("linkName").value.trim() || url.hostname.replace(/^www\./, ""), url: url.href };
+  const old = state.links.find(x => x.id === linkEditing);
+  if (old) Object.assign(old, data); else state.links.push({ id: uid(), ...data });
+  resetLinkForm();
+  update();
+};
+
 function render() {
+  renderLinks();
   renderUiTheme();
   $("overflow").checked = state.overflow;
   EXTRA.forEach(x => $(x[2]).checked = state[x[2]]);
@@ -1320,7 +1402,7 @@ function onRemote(snap) {
   }
   if (meta.owner && meta.owner !== user.uid) { apply(defaults()); meta.dirty = false; }
   const mine = meta.owner === user.uid;
-  const hasLocal = state.courses.length || state.events.length || state.timetable.length;
+  const hasLocal = state.courses.length || state.events.length || state.timetable.length || state.links.length;
   let upload = !remote;
   if (remote && differs) {
     if (hasLocal && (!mine || meta.dirty)) {
